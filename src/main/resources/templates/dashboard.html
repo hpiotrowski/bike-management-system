@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Panel Administratora</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .stats-box {
+            background: #e0f7fa;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Panel Administratora </h1>
+    <p>Witaj w panelu</p>
+
+
+    <div class="stats-box"
+        style="background: #fff3e0; display: inline-block; width: 45%; vertical-align: top; margin-right: 2%;">
+        <h3>Dodaj Nowego Producenta</h3>
+        <form action="/admin/manufacturers/add" method="post">
+            <input type="text" name="name" placeholder="Nazwa producenta" required>
+            <input type="text" name="country" placeholder="Kraj" required>
+            <button type="submit">Dodaj</button>
+        </form>
+    </div>
+
+    <div class="stats-box" style="background: #e8f5e9; display: inline-block; width: 45%; vertical-align: top;">
+        <h3>Dodaj Nowe Akcesorium</h3>
+        <form action="/admin/accessories/add" method="post">
+            <input type="text" name="name" placeholder="Nazwa (np. Dzwonek)" required>
+            <input type="text" name="type" placeholder="Typ (np. Sygnalizacja)" required>
+            <input type="number" step="0.01" name="price" placeholder="Cena (PLN)" required>
+            <button type="submit">Dodaj</button>
+        </form>
+    </div>
+
+    <div style="clear:both;"></div>
+
+
+    <div class="stats-box">
+        <ul>
+            <li th:each="stat : ${stats}">
+                <span th:text="${stat.name}">Producent</span>:
+                <strong th:text="${stat.count}">0</strong> rowerów
+            </li>
+        </ul>
+    </div>
+
+    <div class="stats-box" style="display: inline-block; width: 45%; vertical-align: top; margin-left:2%;">
+        <h3>Lista Akcesoriów</h3>
+        <ul style="max-height: 200px; overflow-y: auto;">
+            <li th:each="acc : ${accessories}">
+                <span th:text="${acc.name}">Dzwonek</span>
+                (<span th:text="${acc.type}">Typ</span>) -
+                <strong th:text="${acc.price} + ' PLN'">25.0 PLN</strong>
+            </li>
+        </ul>
+        <div th:if="${accessories.empty}" style="color:gray;">Brak akcesoriów w bazie.</div>
+    </div>
+    <div style="clear:both;"></div>
+
+
+    <div class="stats-box" style="background: #e3f2fd;">
+        <h3>Wyszukiwanie Zaawansowane</h3>
+        <form action="/admin/dashboard" method="get"
+            style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input type="text" name="modelName" placeholder="Model" th:value="${paramModel}" style="padding:5px;">
+            <input type="text" name="manufacturer" placeholder="Producent" th:value="${paramManufacturer}"
+                style="padding:5px;">
+            <input type="number" name="minPrice" placeholder="Cena min" th:value="${paramMinPrice}"
+                style="padding:5px; width:80px;">
+            <input type="number" name="maxPrice" placeholder="Cena max" th:value="${paramMaxPrice}"
+                style="padding:5px; width:80px;">
+
+            <div>
+                <input type="checkbox" name="amateur" value="true" th:checked="${paramAmateur}">
+                <label>Amator</label>
+            </div>
+
+            <button type="submit"
+                style="padding:5px 15px; background:#007bff; color:white; border:none; border-radius:3px;">Szukaj</button>
+            <a href="/admin/dashboard" style="padding:5px 10px; text-decoration:none; color:#555;">Wyczyść</a>
+        </form>
+    </div>
+
+
+    <a href="/admin/bikes/add"
+        style="display:inline-block; margin-bottom: 20px; padding: 10px 15px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">
+        + Dodaj Nowy Rower
+    </a>
+
+    <h3>Lista Rowerów</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Model</th>
+                <th>Producent</th>
+                <th>Kategoria</th>
+                <th>Cena</th>
+                <th>Typ</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="bike : ${bikes}">
+                <td th:text="${bike.id}">1</td>
+                <td th:text="${bike.model}">Model</td>
+                <td th:text="${bike.manufacturerName}">Trek</td>
+                <td th:text="${bike.categoryName}">MTB</td>
+                <td th:text="${bike.price} + ' PLN'">1000 PLN</td>
+                <td th:text="${bike.amateur ? 'Amator' : 'Profesjonalista'}">Amator</td>
+                <td>
+                    <div style="display:flex; gap:5px;">
+                        <a th:href="@{/admin/bikes/{id}(id=${bike.id})}"
+                            style="padding:5px; text-decoration:none; background:#007bff; color:white; border-radius:3px;">Szczegóły</a>
+
+                        <form th:action="@{/admin/bikes/delete/{id}(id=${bike.id})}" method="post"
+                            onsubmit="return confirm('Czy na pewno chcesz usunąć ten rower?');">
+                            <button type="submit"
+                                style="padding:5px; background:#dc3545; color:white; border:none; border-radius:3px; cursor:pointer;">Usuń</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+
+</html>

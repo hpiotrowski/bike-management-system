@@ -1,0 +1,520 @@
+{
+    "info": {
+        "_postman_id": "b1k3-pr0j-3ct-1d",
+        "name": "Projekt API",
+        "description": "Projekt test",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Bikes",
+            "item": [
+                {
+                    "name": "Get All Bikes",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Bikes (DTO List)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/dto-list",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "dto-list"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Bike by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Bike Full Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/1/full-details",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "1",
+                                "full-details"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Bundle Price",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/1/bundle-price",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "1",
+                                "bundle-price"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search Bikes",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/search?model=Trek&minPrice=1000",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "search"
+                            ],
+                            "query": [
+                                {
+                                    "key": "model",
+                                    "value": "Trek"
+                                },
+                                {
+                                    "key": "minPrice",
+                                    "value": "1000"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Bike",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"model\": \"Super Bike 3000\",\n    \"price\": 2500.0,\n    \"weight\": 12.5,\n    \"amateur\": false,\n    \"releaseDate\": \"2024-05-01\",\n    \"manufacturerId\": 1,\n    \"categoryId\": 1,\n    \"frameMaterial\": \"Carbon\",\n    \"brakeType\": \"Disc\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Bike",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"model\": \"Super Bike 3000 Updated\",\n    \"price\": 2600.0,\n    \"weight\": 12.0,\n    \"amateur\": false,\n    \"releaseDate\": \"2024-06-01\",\n    \"manufacturerId\": 1,\n    \"categoryId\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Bike",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Accessory to Bike",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikes/1/accessories/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikes",
+                                "1",
+                                "accessories",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Manufacturers",
+            "item": [
+                {
+                    "name": "Get All Manufacturers",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/manufacturers",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "manufacturers"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Manufacturer Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/manufacturers/stats",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "manufacturers",
+                                "stats"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Manufacturer Report",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/manufacturers/1/report",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "manufacturers",
+                                "1",
+                                "report"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Manufacturer",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Giant\",\n    \"country\": \"Taiwan\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/manufacturers",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "manufacturers"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Categories",
+            "item": [
+                {
+                    "name": "Get All Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/categories",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "categories"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Mountain\",\n    \"description\": \"For off-road usage\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/categories",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "categories"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Accessories",
+            "item": [
+                {
+                    "name": "Get All Accessories",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/accessories",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "accessories"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Accessory",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Helmet\",\n    \"type\": \"Safety\",\n    \"price\": 150.0\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/accessories",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "accessories"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Bike Details",
+            "item": [
+                {
+                    "name": "Get All Bike Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikedetails",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikedetails"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Bike Details",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"frameMaterial\": \"Steel\",\n    \"brakeType\": \"V-Brake\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/api/db/bikedetails",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8080",
+                            "path": [
+                                "api",
+                                "db",
+                                "bikedetails"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

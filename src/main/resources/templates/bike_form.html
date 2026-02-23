@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Dodaj Rower</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .form-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group {
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-box">
+        <h2>Dodaj Nowy Rower</h2>
+        <form action="/admin/bikes/add" method="post" th:object="${bike}">
+
+            <label>Model:</label>
+            <input type="text" th:field="*{model}" required placeholder="Np. Trek Marlin 5">
+            <span style="color: red; font-size: 0.9em;" th:if="${#fields.hasErrors('model')}"
+                th:errors="*{model}"></span>
+
+            <label>Producent:</label>
+            <select th:field="*{manufacturerId}" required>
+                <option value="" disabled selected>Wybierz producenta</option>
+                <option th:each="m : ${manufacturers}" th:value="${m.id}" th:text="${m.name}"></option>
+            </select>
+
+            <label>Kategoria:</label>
+            <select th:field="*{categoryId}" required>
+                <option value="" disabled selected>Wybierz kategorię</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+
+            <label>Cena (PLN):</label>
+            <input type="number" step="0.01" th:field="*{price}" required>
+
+            <label>Waga (kg):</label>
+            <input type="number" step="0.1" th:field="*{weight}" required>
+
+            <label>Data Premiery:</label>
+            <input type="date" th:field="*{releaseDate}">
+
+            <div class="checkbox-group">
+                <input type="checkbox" th:field="*{amateur}">
+                <label style="display:inline;">Dla amatorów</label>
+            </div>
+
+            <hr style="margin: 20px 0;" />
+            <h3>Szczegóły Techniczne</h3>
+
+            <label>Materiał Ramy:</label>
+            <input type="text" th:field="*{frameMaterial}" placeholder="Np. Aluminium 6061">
+
+            <label>Typ Hamulców:</label>
+            <input type="text" th:field="*{brakeType}" placeholder="Np. Tarczowe Hydrauliczne">
+
+            <hr style="margin: 20px 0;" />
+            <h3>Akcesoria</h3>
+
+            <div th:each="acc : ${accessories}" style="margin-bottom: 5px;">
+                <input type="checkbox" th:field="*{accessoryIds}" th:value="${acc.id}">
+                <label th:text="${acc.name} + ' (' + ${acc.price} + ' PLN)'"
+                    style="display:inline; font-weight:normal;"></label>
+            </div>
+
+            <button type="submit">Zapisz Rower</button>
+        </form>
+        <a href="/admin/dashboard" class="back-link">Anuluj i wróć</a>
+    </div>
+
+</body>
+
+</html>

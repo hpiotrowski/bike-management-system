@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Szczegóły Roweru</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .detail-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 600px;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="detail-box">
+        <h1 th:text="${bike.model} + ' - Szczegóły'">Model Roweru</h1>
+
+        <p><span class="label">ID:</span> <span th:text="${bike.id}">1</span></p>
+        <p><span class="label">Producent:</span> <span th:text="${bike.manufacturerName}">Trek</span></p>
+        <p><span class="label">Kategoria:</span> <span th:text="${bike.categoryName}">MTB</span></p>
+        <p><span class="label">Cena:</span> <span th:text="${bike.price} + ' PLN'">2000 PLN</span></p>
+        <p><span class="label">Waga:</span> <span th:text="${bike.weight} + ' kg'">10 kg</span></p>
+        <p><span class="label">Data Premiery:</span> <span th:text="${bike.releaseDate}">2023-01-01</span></p>
+        <p><span class="label">Typ:</span> <span th:text="${bike.amateur ? 'Amator' : 'Profesjonalista'}">Amator</span>
+        </p>
+
+        <hr />
+        <h3>Specyfikacja Techniczna</h3>
+        <p><span class="label">Materiał ramy:</span> <span
+                th:text="${bike.frameMaterial ?: 'Brak danych'}">Aluminium</span></p>
+        <p><span class="label">Typ hamulców:</span> <span th:text="${bike.brakeType ?: 'Brak danych'}">Tarczowe</span>
+        </p>
+
+        <hr />
+        <h3>Akcesoria</h3>
+        <ul th:if="${not #lists.isEmpty(bike.accessories)}">
+            <li th:each="acc : ${bike.accessories}">
+                <span th:text="${acc.name}">Dzwonek</span>
+                (<span th:text="${acc.type}">Typ</span>) -
+                <span th:text="${acc.price} + ' PLN'">10 PLN</span>
+            </li>
+        </ul>
+        <p th:if="${#lists.isEmpty(bike.accessories)}">Brak przypisanych akcesoriów.</p>
+
+        <a href="/admin/dashboard" class="back-btn">Powrót do listy</a>
+    </div>
+
+</body>
+
+</html>
